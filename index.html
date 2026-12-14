@@ -84,6 +84,17 @@
   </div>
 </section>
 
+<section class="section" id="recientes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Recién agregado</span>
+      <h2>Lo nuevo en DP Shop</h2>
+      <p>Las piezas más recientes del catálogo — cambian cada vez que entras a la página.</p>
+    </div>
+    <div class="recent-scroll" id="recentScroll"></div>
+  </div>
+</section>
+
 <div class="info-strip">
   <div class="wrap">
     <div class="info-grid">
@@ -259,6 +270,11 @@
   document.getElementById('footCatLinks').innerHTML = CATEGORIES.map(c =>
     `<li><a href="catalogo.html?cat=${c.id}">${c.label}</a></li>`
   ).join('');
+
+  /* ---------------- RECIÉN AGREGADO (aleatorio) ---------------- */
+  document.getElementById('recentScroll').innerHTML = getRecentProducts(10, 6)
+    .map(p => productCardHtml(p, 'prod-card-scroll'))
+    .join('');
 </script>
 
 </body>

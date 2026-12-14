@@ -10,35 +10,45 @@ const CATEGORIES = [
 
 const products = [
   // ROPA
-  { name:"Playera Chrome Hearts", cat:"ropa", price:600, sizes:"Tallas M, L, XL", img:"images/chrome-hearts.jpg", badge:"Nuevo" },
+  { name:"Playera Chrome Hearts", cat:"ropa", price:600, sizes:"Tallas M, L, XL", img:"images/chrome-hearts.jpg", badge:"Nuevo", addedAt:"2026-12-05" },
   { name:"Sudadera STWD", cat:"ropa", price:580, sizes:"Varios diseños, pregunta tu talla", img:"images/stwd-hoodies.jpg" },
-  { name:"Conjunto Cruces (Top + Short)", cat:"ropa", price:650, sizes:"Talla S", img:"images/conjunto-cruces.jpg" },
-  { name:"Playera Amiri + True Religion", cat:"ropa", price:1050, sizes:"Playera S–XL · Jeans 29/34", img:"images/amiri-outfit.jpg", badge:"Outfit" },
+  { name:"Conjunto Cruces (Top + Short)", cat:"ropa", price:650, sizes:"Talla S", img:"images/conjunto-cruces.jpg", addedAt:"2026-12-07" },
+  { name:"Playera Amiri + True Religion", cat:"ropa", price:1050, sizes:"Playera S–XL · Jeans 29/34", img:"images/amiri-outfit.jpg", badge:"Outfit", addedAt:"2026-12-10" },
   { name:"Playera Hellstar", cat:"ropa", price:520, sizes:"Tallas S–XL", img:"images/chrome-hearts.jpg" },
   { name:"Playera True Religion", cat:"ropa", price:540, sizes:"Tallas M, L, XL", img:"images/amiri-outfit.jpg" },
 
   // TECH
   { name:"AirPods (4ta, 3ra, 2da Gen y Pro)", cat:"tech", price:699, sizes:"Varios modelos disponibles", img:"images/airpods.jpg" },
-  { name:"Cargador Lightning / Tipo C", cat:"tech", price:280, sizes:"Compatible iPhone 14 al 17", img:"images/cargadores.jpg" },
-  { name:"AirTag 4 Pack", cat:"tech", price:999, sizes:"Último paquete disponible", img:"images/airtag.jpg", badge:"Últimas piezas" },
-  { name:"AirPods Pro ANC", cat:"tech", price:899, sizes:"Cancelación de ruido activa", img:"images/airpods.jpg" },
+  { name:"Cargador Lightning / Tipo C", cat:"tech", price:280, sizes:"Compatible iPhone 14 al 17", img:"images/cargadores.jpg", addedAt:"2026-12-03" },
+  { name:"AirTag 4 Pack", cat:"tech", price:999, sizes:"Último paquete disponible", img:"images/airtag.jpg", badge:"Últimas piezas", addedAt:"2026-12-09" },
+  { name:"AirPods Pro ANC", cat:"tech", price:899, sizes:"Cancelación de ruido activa", img:"images/airpods.jpg", addedAt:"2026-12-12" },
 
   // FRAGANCIAS
-  { name:"Bharara King Soleil EDP", cat:"fragancias", price:799, sizes:"Eau de Parfum", img:"images/perfume-bharara.jpg", badge:"Solo hoy" },
+  { name:"Bharara King Soleil EDP", cat:"fragancias", price:799, sizes:"Eau de Parfum", img:"images/perfume-bharara.jpg", badge:"Solo hoy", addedAt:"2026-12-11" },
 
   // STOCK (productos reales en existencia)
   { name:"Hoodie AllSaints Graffiti Circle", cat:"stock", price:890, sizes:"Negro · M, L, XL", img:"images/stock/hoodie-graffiti-circle-negro.jpg", badge:"En stock" },
   { name:"Hoodie AllSaints Graffiti", cat:"stock", price:890, sizes:"Negro · M, L, XL", img:"images/stock/hoodie-graffiti-negro.jpg", badge:"En stock" },
   { name:"Hoodie AllSaints Tokyo Underground", cat:"stock", price:890, sizes:"Negro · M, L, XL", img:"images/stock/hoodie-tokyo-negro.jpg", badge:"En stock" },
-  { name:"Hoodie AllSaints Gothic Circle", cat:"stock", price:890, sizes:"Blanco · M, L, XL", img:"images/stock/hoodie-gothic-circle-blanco.jpg", badge:"En stock" },
-  { name:"Hoodie AllSaints Tokyo Underground", cat:"stock", price:890, sizes:"Blanco · M, L, XL", img:"images/stock/hoodie-tokyo-blanco.jpg", badge:"En stock" },
-  { name:"Hoodie AllSaints Scatter", cat:"stock", price:890, sizes:"Blanco · M, L, XL", img:"images/stock/hoodie-scatter-blanco.jpg", badge:"En stock" },
+  { name:"Hoodie AllSaints Gothic Circle", cat:"stock", price:890, sizes:"Blanco · M, L, XL", img:"images/stock/hoodie-gothic-circle-blanco.jpg", badge:"En stock", addedAt:"2026-12-13" },
+  { name:"Hoodie AllSaints Tokyo Underground", cat:"stock", price:890, sizes:"Blanco · M, L, XL", img:"images/stock/hoodie-tokyo-blanco.jpg", badge:"En stock", addedAt:"2026-12-08" },
+  { name:"Hoodie AllSaints Scatter", cat:"stock", price:890, sizes:"Blanco · M, L, XL", img:"images/stock/hoodie-scatter-blanco.jpg", badge:"En stock", addedAt:"2026-12-13" },
 
   // OFERTA
   { name:"Bharara King Soleil EDP", cat:"oferta", price:799, oldPrice:1050, sizes:"Eau de Parfum · oferta de hoy", img:"images/perfume-bharara.jpg", badge:"-24%" },
   { name:"AirTag 4 Pack", cat:"oferta", price:899, oldPrice:999, sizes:"Último paquete disponible", img:"images/airtag.jpg", badge:"-10%" },
   { name:"Hoodie AllSaints (cualquier modelo)", cat:"oferta", price:790, oldPrice:890, sizes:"2x1 en stock seleccionado", img:"images/stock/hoodie-tokyo-negro.jpg", badge:"Oferta" },
 ];
+
+function getRecentProducts(poolSize, pick){
+  const sorted = [...products].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
+  const pool = sorted.slice(0, poolSize);
+  for(let i = pool.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, pick);
+}
 
 function catIcon(name){
   const icons = {
@@ -68,6 +78,37 @@ function productDescription(p){
     oferta:"Precio especial por tiempo limitado — aprovecha antes de que se agote el stock.",
   };
   return byCat[p.cat] || "Pregunta por disponibilidad, tallas y tiempos de entrega por WhatsApp.";
+}
+
+function productCardHtml(p, extraClass){
+  const idx = products.indexOf(p);
+  const catLabel = CATEGORIES.find(c => c.id === p.cat)?.label || '';
+  const priceHtml = p.oldPrice
+    ? `<div class="prod-price">$${p.price}<small style="text-decoration:line-through;opacity:.6;">$${p.oldPrice} MXN</small></div>`
+    : `<div class="prod-price">$${p.price}<small>MXN</small></div>`;
+  return `
+    <div class="prod-card ${extraClass || ''}" onclick="openProductModal(${idx})">
+      <div class="prod-img" onclick="event.stopPropagation(); openLightbox('${p.img}', '${p.name.replace(/'/g,"\\'")}')">
+        ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <span class="prod-img-zoom">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+        </span>
+      </div>
+      <div class="prod-body">
+        <span class="prod-cat">${catLabel}</span>
+        <h4>${p.name}</h4>
+        <span class="prod-sizes">${p.sizes}</span>
+        <div class="prod-foot">
+          ${priceHtml}
+          <a class="prod-buy" href="${waLink(productMsg(p))}" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp" onclick="event.stopPropagation()">${waIconSvg()}</a>
+        </div>
+        <button class="prod-howto" onclick="event.stopPropagation(); openHowToModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.8-2 3.2M12 17h.01"/></svg>
+          ¿Cómo comprar esto?
+        </button>
+      </div>
+    </div>`;
 }
 
 function waIconSvg(){
@@ -293,7 +334,7 @@ function injectProductModal(){
         <p class="product-modal-desc" id="productModalDesc"></p>
         <div class="product-modal-price" id="productModalPrice"></div>
         <a class="btn btn-wa" id="productModalBuy" target="_blank" rel="noopener">${waIconSvg()} Pedir por WhatsApp</a>
-        <button class="prod-howto" id="productModalHowto" onclick="openHowToModal()">
+        <button class="prod-howto" id="productModalHowto">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.8-2 3.2M12 17h.01"/></svg>
           ¿Cómo comprar esto?
         </button>
@@ -314,6 +355,11 @@ function injectProductModal(){
 
   imgBox.addEventListener('click', () => {
     openLightbox(imgTag.getAttribute('src'), imgTag.getAttribute('alt'));
+  });
+
+  document.getElementById('productModalHowto').addEventListener('click', () => {
+    close();
+    openHowToModal();
   });
 
   window.openProductModal = function(idx){
