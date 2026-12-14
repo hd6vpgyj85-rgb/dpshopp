@@ -62,18 +62,25 @@
 
 <section class="section" id="explora">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Explora</span>
-      <h2>Compra por categoría</h2>
-      <p>De ropa streetwear a tecnología y fragancias — todo en un mismo lugar.</p>
+    <div class="section-head center">
+      <span class="eyebrow-badge"><span class="dot"></span>Explora DP Shop</span>
+      <h2>Categorías destacadas</h2>
     </div>
-    <div class="carousel-nav">
-      <button id="carPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <button id="carNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-    <div class="carousel-wrap">
-      <div class="carousel" id="catCarousel"></div>
-    </div>
+  </div>
+
+  <div class="slider-outer">
+    <button class="slide-arrow prev" id="slidePrev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="slide-track" id="slideTrack"></div>
+    <button class="slide-arrow next" id="slideNext" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <div class="wrap">
+    <div class="slide-dots" id="slideDots"></div>
+    <div class="slide-info" id="slideInfo"></div>
   </div>
 </section>
 
@@ -157,18 +164,97 @@
 
 <script src="js/site.js"></script>
 <script>
-  const carousel = document.getElementById('catCarousel');
-  carousel.innerHTML = CATEGORIES.map(c => `
-    <a href="catalogo.html?cat=${c.id}" class="cat-card ${c.id==='oferta' ? 'cat-offer' : ''}">
-      <div class="cat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
-      <div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${catIcon(c.icon)}</svg></div>
-      <h3>${c.label}</h3>
-      <span>${c.desc}</span>
+  /* ---------------- SLIDER DE CATEGORÍAS (portada completa) ---------------- */
+  const track = document.getElementById('slideTrack');
+  const dotsWrap = document.getElementById('slideDots');
+  const infoWrap = document.getElementById('slideInfo');
+
+  track.innerHTML = CATEGORIES.map((c, i) => `
+    <a href="catalogo.html?cat=${c.id}" class="slide" data-index="${i}" style="background-image:url('${c.cover}');">
     </a>
   `).join('');
 
-  document.getElementById('carPrev').addEventListener('click', () => carousel.scrollBy({ left:-290, behavior:'smooth' }));
-  document.getElementById('carNext').addEventListener('click', () => carousel.scrollBy({ left:290, behavior:'smooth' }));
+  dotsWrap.innerHTML = CATEGORIES.map((c, i) =>
+    `<button class="slide-dot" data-index="${i}" aria-label="${c.label}"></button>`
+  ).join('');
+
+  const slides = Array.from(track.querySelectorAll('.slide'));
+  const dots = Array.from(dotsWrap.querySelectorAll('.slide-dot'));
+  let activeIndex = 0;
+
+  function renderInfo(i){
+    const c = CATEGORIES[i];
+    infoWrap.innerHTML = `
+      <span class="eyebrow">Categoría destacada</span>
+      <h3>${c.label}</h3>
+      <p>${c.desc}</p>
+      <a href="catalogo.html?cat=${c.id}" class="btn btn-primary">
+        Ver catálogo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>`;
+  }
+
+  function setActive(i){
+    activeIndex = i;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+    renderInfo(i);
+  }
+
+  function layoutSlides(){
+    const trackWidth = track.clientWidth;
+    const slideWidth = slides[0].getBoundingClientRect().width;
+    const pad = Math.max(0, (trackWidth - slideWidth) / 2);
+    track.style.paddingLeft = pad + 'px';
+    track.style.paddingRight = pad + 'px';
+  }
+
+  function centerSlide(i, smooth){
+    const trackWidth = track.clientWidth;
+    const slideWidth = slides[i].getBoundingClientRect().width;
+    const target = slides[i].offsetLeft - (trackWidth - slideWidth) / 2;
+    track.scrollTo({ left: target, behavior: smooth === false ? 'auto' : 'smooth' });
+  }
+
+  layoutSlides();
+  centerSlide(0, false);
+  setActive(0);
+
+  let scrollTimer = null;
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closest = 0, closestDist = Infinity;
+      slides.forEach((s, idx) => {
+        const mid = s.offsetLeft + s.getBoundingClientRect().width / 2;
+        const dist = Math.abs(mid - center);
+        if(dist < closestDist){ closestDist = dist; closest = idx; }
+      });
+      if(closest !== activeIndex) setActive(closest);
+    }, 100);
+  });
+
+  document.getElementById('slidePrev').addEventListener('click', () => {
+    const i = Math.max(0, activeIndex - 1);
+    centerSlide(i); setActive(i);
+  });
+  document.getElementById('slideNext').addEventListener('click', () => {
+    const i = Math.min(slides.length - 1, activeIndex + 1);
+    centerSlide(i); setActive(i);
+  });
+  dotsWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('.slide-dot');
+    if(!btn) return;
+    const i = Number(btn.dataset.index);
+    centerSlide(i); setActive(i);
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { layoutSlides(); centerSlide(activeIndex, false); }, 150);
+  });
 
   document.getElementById('footCatLinks').innerHTML = CATEGORIES.map(c =>
     `<li><a href="catalogo.html?cat=${c.id}">${c.label}</a></li>`
