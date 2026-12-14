@@ -314,6 +314,15 @@ nav.wrap{
 .prod-howto:hover{color:var(--olive-light);}
 .prod-howto svg{width:13px;height:13px;flex-shrink:0;}
 
+/* ---------- RECIÉN AGREGADO (scroll) ---------- */
+.recent-scroll{
+  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px var(--wrap-pad) 10px;margin:0 calc(-1 * var(--wrap-pad));
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.recent-scroll::-webkit-scrollbar{display:none;}
+.recent-scroll .prod-card-scroll{flex:0 0 clamp(170px,45vw,230px);scroll-snap-align:start;}
+
 /* ---------- INFO STRIP ---------- */
 .info-strip{
   background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
