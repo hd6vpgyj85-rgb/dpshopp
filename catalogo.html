@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Catálogo — DP Shop</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">dp<span>shop</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li class="has-drop">
+        <button type="button">Categorías
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" id="navCatDropdown"></div>
+      </li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+    <a class="nav-cta" data-wa-general target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm0 18.2a8.1 8.1 0 01-4.2-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg>
+      Pedir ahora</a>
+    <div class="burger" id="burger" role="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="index.html" class="m-link">Inicio</a>
+    <div class="m-group" id="mCatGroup">
+      <button type="button" class="m-group-head">Categorías
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="m-sub"></div>
+    </div>
+    <a href="index.html#contacto" class="m-link">Contacto</a>
+    <a class="m-cta" data-wa-general target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm0 18.2a8.1 8.1 0 01-4.2-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg>
+      Pedir por WhatsApp
+    </a>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">Inicio</a>
+      <span>/</span>
+      <span id="bcCurrent">Catálogo</span>
+    </div>
+    <span class="eyebrow" id="pageEyebrow">Catálogo</span>
+    <h1 id="pageTitle">Todos los productos</h1>
+    <p id="pageDesc">Pregunta por tallas y disponibilidad — respondemos al instante por WhatsApp.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="filters" id="filters"></div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-logo">dp<span>shop</span></div>
+        <p>Ropa, accesorios & más. Catálogo y pedidos por DM. Entregas en Obregón y envíos a todo México.</p>
+        <div class="foot-social">
+          <a href="https://instagram.com/dpshopp.mx" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a data-wa-general target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm0 18.2a8.1 8.1 0 01-4.2-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h6>Tienda</h6>
+        <ul>
+          <li><a href="index.html#explora">Categorías</a></li>
+          <li><a href="catalogo.html">Catálogo completo</a></li>
+          <li><button onclick="openHowToModal()">¿Cómo comprar?</button></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Categorías</h6>
+        <ul id="footCatLinks"></ul>
+      </div>
+      <div class="foot-col">
+        <h6>Contacto</h6>
+        <ul>
+          <li><a data-wa-general target="_blank" rel="noopener">WhatsApp directo</a></li>
+          <li><a href="https://instagram.com/dpshopp.mx" target="_blank" rel="noopener">@dpshopp.mx</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DP Shop. Todos los derechos reservados.</span>
+      <span>Sitio de ejemplo — catálogo y pedidos vía WhatsApp</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="floatWa" data-wa-general target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm0 18.2a8.1 8.1 0 01-4.2-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg>
+</a>
+
+<script src="js/site.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  let activeCat = params.get('cat') || 'todo';
+  if(!CATEGORIES.find(c => c.id === activeCat)) activeCat = 'todo';
+
+  const catInfo = CATEGORIES.find(c => c.id === activeCat);
+  document.getElementById('pageEyebrow').textContent = catInfo ? 'Catálogo' : 'Catálogo completo';
+  document.getElementById('pageTitle').textContent = catInfo ? catInfo.label : 'Todos los productos';
+  document.getElementById('pageDesc').textContent = catInfo ? catInfo.desc + '. Pregunta por tallas y disponibilidad por WhatsApp.' : 'Selección completa del catálogo. Pregunta por tallas y disponibilidad por WhatsApp.';
+  document.getElementById('bcCurrent').textContent = catInfo ? catInfo.label : 'Catálogo';
+  document.title = (catInfo ? catInfo.label : 'Catálogo') + ' — DP Shop';
+
+  const filters = document.getElementById('filters');
+  const allFilters = [{ id:'todo', label:'Todo' }, ...CATEGORIES.map(c => ({ id:c.id, label:c.label }))];
+  filters.innerHTML = allFilters.map(f =>
+    `<button class="filter-btn ${f.id===activeCat?'active':''}" data-filter="${f.id}">${f.label}</button>`
+  ).join('');
+
+  const grid = document.getElementById('prodGrid');
+
+  function render(filter){
+    grid.innerHTML = '';
+    products.filter(p => filter==='todo' || p.cat===filter).forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'prod-card';
+      const catLabel = CATEGORIES.find(c => c.id === p.cat)?.label || '';
+      const priceHtml = p.oldPrice
+        ? `<div class="prod-price">$${p.price}<small style="text-decoration:line-through;opacity:.6;">$${p.oldPrice} MXN</small></div>`
+        : `<div class="prod-price">$${p.price}<small>MXN</small></div>`;
+      card.innerHTML = `
+        <div class="prod-img">
+          ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="prod-body">
+          <span class="prod-cat">${catLabel}</span>
+          <h4>${p.name}</h4>
+          <span class="prod-sizes">${p.sizes}</span>
+          <div class="prod-foot">
+            ${priceHtml}
+            <a class="prod-buy" href="${waLink(productMsg(p))}" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">${waIconSvg()}</a>
+          </div>
+          ${howToButtonHtml()}
+        </div>`;
+      grid.appendChild(card);
+    });
+    if(!grid.children.length){
+      grid.innerHTML = '<p style="color:var(--gray);grid-column:1/-1;">Aún no hay productos en esta categoría. Pregúntanos por WhatsApp, seguro tenemos algo para ti.</p>';
+    }
+  }
+  render(activeCat);
+
+  filters.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if(!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.filter;
+    const ci = CATEGORIES.find(c => c.id === activeCat);
+    document.getElementById('pageTitle').textContent = ci ? ci.label : 'Todos los productos';
+    document.getElementById('bcCurrent').textContent = ci ? ci.label : 'Catálogo';
+    const url = new URL(window.location);
+    if(activeCat === 'todo') url.searchParams.delete('cat'); else url.searchParams.set('cat', activeCat);
+    history.replaceState(null, '', url);
+    render(activeCat);
+  });
+
+  document.getElementById('footCatLinks').innerHTML = CATEGORIES.map(c =>
+    `<li><a href="catalogo.html?cat=${c.id}">${c.label}</a></li>`
+  ).join('');
+</script>
+
+</body>
+</html>
