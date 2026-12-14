@@ -135,16 +135,21 @@
   function render(filter){
     grid.innerHTML = '';
     products.filter(p => filter==='todo' || p.cat===filter).forEach(p => {
+      const idx = products.indexOf(p);
       const card = document.createElement('div');
       card.className = 'prod-card';
+      card.setAttribute('onclick', `openProductModal(${idx})`);
       const catLabel = CATEGORIES.find(c => c.id === p.cat)?.label || '';
       const priceHtml = p.oldPrice
         ? `<div class="prod-price">$${p.price}<small style="text-decoration:line-through;opacity:.6;">$${p.oldPrice} MXN</small></div>`
         : `<div class="prod-price">$${p.price}<small>MXN</small></div>`;
       card.innerHTML = `
-        <div class="prod-img">
+        <div class="prod-img" onclick="event.stopPropagation(); openLightbox('${p.img}', '${p.name.replace(/'/g,"\\'")}')">
           ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
           <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <span class="prod-img-zoom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </span>
         </div>
         <div class="prod-body">
           <span class="prod-cat">${catLabel}</span>
@@ -152,9 +157,12 @@
           <span class="prod-sizes">${p.sizes}</span>
           <div class="prod-foot">
             ${priceHtml}
-            <a class="prod-buy" href="${waLink(productMsg(p))}" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">${waIconSvg()}</a>
+            <a class="prod-buy" href="${waLink(productMsg(p))}" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp" onclick="event.stopPropagation()">${waIconSvg()}</a>
           </div>
-          ${howToButtonHtml()}
+          <button class="prod-howto" onclick="event.stopPropagation(); openHowToModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.8-2 3.2M12 17h.01"/></svg>
+            ¿Cómo comprar esto?
+          </button>
         </div>`;
       grid.appendChild(card);
     });

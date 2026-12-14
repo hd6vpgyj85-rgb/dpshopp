@@ -1,11 +1,11 @@
 const WA_NUMBER = "526441894795";
 
 const CATEGORIES = [
-  { id:"ropa", label:"Ropa & streetwear", desc:"Playeras, sudaderas, jeans y conjuntos", icon:"tshirt" },
-  { id:"tech", label:"Tecnología", desc:"AirPods, cargadores y accesorios Apple", icon:"tech" },
-  { id:"fragancias", label:"Fragancias", desc:"Perfumes de alta calidad, ofertas del día", icon:"fragancia" },
-  { id:"stock", label:"Stock disponible", desc:"Piezas reales listas para enviar hoy", icon:"stock" },
-  { id:"oferta", label:"Ofertas", desc:"Precios especiales por tiempo limitado", icon:"oferta" },
+  { id:"ropa", label:"Ropa & streetwear", desc:"Playeras, sudaderas, jeans y conjuntos", icon:"tshirt", cover:"images/amiri-outfit.jpg" },
+  { id:"tech", label:"Tecnología", desc:"AirPods, cargadores y accesorios Apple", icon:"tech", cover:"images/airpods.jpg" },
+  { id:"fragancias", label:"Fragancias", desc:"Perfumes de alta calidad, ofertas del día", icon:"fragancia", cover:"images/perfume-bharara.jpg" },
+  { id:"stock", label:"Stock disponible", desc:"Piezas reales listas para enviar hoy", icon:"stock", cover:"images/stock/hoodie-tokyo-negro.jpg" },
+  { id:"oferta", label:"Ofertas", desc:"Precios especiales por tiempo limitado", icon:"oferta", cover:"images/stock/hoodie-graffiti-circle-negro.jpg" },
 ];
 
 const products = [
@@ -57,6 +57,17 @@ function waLink(text){
 
 function productMsg(p){
   return `Hola! Me interesa este producto:\n\n*${p.name}*\nPrecio: $${p.price} MXN\n\n¿Está disponible?`;
+}
+
+function productDescription(p){
+  const byCat = {
+    ropa:"Pieza streetwear con tela premium y acabados cuidados. Pregunta por disponibilidad de talla exacta.",
+    tech:"Accesorio Apple compatible, listo para usar desde que lo recibes. Garantizamos funcionamiento.",
+    fragancias:"Fragancia de larga duración, ideal para uso diario o para regalo. Presentación sellada.",
+    stock:"Pieza física disponible ahora mismo, lista para enviar o entregar en Obregón.",
+    oferta:"Precio especial por tiempo limitado — aprovecha antes de que se agote el stock.",
+  };
+  return byCat[p.cat] || "Pregunta por disponibilidad, tallas y tiempos de entrega por WhatsApp.";
 }
 
 function waIconSvg(){
@@ -258,10 +269,108 @@ function howToButtonHtml(){
   </button>`;
 }
 
+/* ---------------- MODAL: detalle de producto ---------------- */
+function injectProductModal(){
+  if(document.getElementById('productModal')) return;
+  const div = document.createElement('div');
+  div.innerHTML = `
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box product-modal-box">
+      <button class="modal-close" id="productModalClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="product-modal-img" id="productModalImg">
+        <img id="productModalImgTag" src="" alt="">
+        <span class="zoom-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          Ver imagen
+        </span>
+      </div>
+      <div class="product-modal-body">
+        <span class="prod-cat" id="productModalCat"></span>
+        <h3 id="productModalName"></h3>
+        <span class="prod-sizes" id="productModalSizes"></span>
+        <p class="product-modal-desc" id="productModalDesc"></p>
+        <div class="product-modal-price" id="productModalPrice"></div>
+        <a class="btn btn-wa" id="productModalBuy" target="_blank" rel="noopener">${waIconSvg()} Pedir por WhatsApp</a>
+        <button class="prod-howto" id="productModalHowto" onclick="openHowToModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2 1.8-2 3.2M12 17h.01"/></svg>
+          ¿Cómo comprar esto?
+        </button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(div.firstElementChild);
+
+  const overlay = document.getElementById('productModal');
+  const closeBtn = document.getElementById('productModalClose');
+  const imgBox = document.getElementById('productModalImg');
+  const imgTag = document.getElementById('productModalImgTag');
+
+  function close(){ overlay.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) close(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') close(); });
+
+  imgBox.addEventListener('click', () => {
+    openLightbox(imgTag.getAttribute('src'), imgTag.getAttribute('alt'));
+  });
+
+  window.openProductModal = function(idx){
+    const p = products[idx];
+    if(!p) return;
+    const catLabel = CATEGORIES.find(c => c.id === p.cat)?.label || '';
+    imgTag.src = p.img;
+    imgTag.alt = p.name;
+    document.getElementById('productModalCat').textContent = catLabel;
+    document.getElementById('productModalName').textContent = p.name;
+    document.getElementById('productModalSizes').textContent = p.sizes;
+    document.getElementById('productModalDesc').textContent = productDescription(p);
+    document.getElementById('productModalPrice').innerHTML = p.oldPrice
+      ? `<span class="now">$${p.price} MXN</span><span class="old">$${p.oldPrice} MXN</span>`
+      : `<span class="now">$${p.price} MXN</span>`;
+    document.getElementById('productModalBuy').href = waLink(productMsg(p));
+    overlay.classList.add('open');
+    document.body.classList.add('no-scroll');
+  };
+}
+
+/* ---------------- LIGHTBOX: preview de imagen ---------------- */
+function injectLightbox(){
+  if(document.getElementById('imgLightbox')) return;
+  const div = document.createElement('div');
+  div.innerHTML = `
+  <div class="lightbox-overlay" id="imgLightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="">
+  </div>`;
+  document.body.appendChild(div.firstElementChild);
+
+  const overlay = document.getElementById('imgLightbox');
+  const closeBtn = document.getElementById('lightboxClose');
+  const img = document.getElementById('lightboxImg');
+
+  function close(){ overlay.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) close(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') close(); });
+
+  window.openLightbox = function(src, alt){
+    img.src = src;
+    img.alt = alt || '';
+    overlay.classList.add('open');
+    document.body.classList.add('no-scroll');
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initWaFloat();
   injectHowToModal();
+  injectProductModal();
+  injectLightbox();
 
   const generalMsg = "Hola! Vi su catálogo en la página y me gustaría más información.";
   const generalLink = waLink(generalMsg);
